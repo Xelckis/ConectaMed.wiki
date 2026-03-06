@@ -3,6 +3,7 @@
 * **Identificador:** RF01
 * **Classificação:** Funcional
 * **Descrição:** O sistema deve fornecer uma interface de entrada de dados para a inserção de novos agendamentos médicos, persistindo no banco de dados informações como data, horário, especialidade médica e local, vinculando obrigatoriamente esse registro ao perfil do paciente correspondente.
+* Referências: Baseado na RdN01 e HdU01.
 * **Critérios de Aceitação:**
 ```gherkin
 Funcionalidade: Cadastro de Agendamento Médico
@@ -20,6 +21,7 @@ Cenário: Cadastro de consulta com sucesso
 * **Identificador:** RF02
 * **Classificação:** Funcional
 * **Descrição:** O sistema deve executar uma validação lógica de disponibilidade de horário no backend antes de confirmar a gravação de um novo agendamento, bloqueando a transação caso identifique sobreposição temporal com outro evento já existente para o mesmo paciente.
+* Referências: Baseado na RdN02 e HdU01.
 * **Critérios de Aceitação:**
 ```gherkin
 Funcionalidade: Validação de conflito de agenda
@@ -34,6 +36,7 @@ Cenário: Tentativa de inserção de consulta em horário já preenchido
 * **Identificador:** RF03
 * **Classificação:** Funcional
 * **Descrição:** O sistema deve permitir que o usuário, no momento da criação de um agendamento, selecione a partir de uma lista de membros da rede de apoio quais usuários terão privilégios de escrita (edição/exclusão) sobre aquele registro. O sistema deve persistir essa relação de permissões no banco de dados, vinculando os IDs dos usuários autorizados ao ID do agendamento.
+* Referências: Baseado na RdN04 e HdU04.
 * **Critérios de Aceitação:**
 ```gherkin
 Funcionalidade: Configuração de permissões do agendamento
@@ -51,6 +54,7 @@ Cenário: Atribuição de permissão de edição para usuário específico
 * **Identificador:** RF04
 * **Classificação:** Funcional
 * **Descrição:** O backend do sistema deve validar todas as requisições de atualização ou exclusão de agendamentos, bloqueando a ação caso o usuário solicitante não seja o autor, não esteja na lista de permissões específicas do evento e não possua a *role* (perfil) de "Administrador da Rede" (ADM).
+* Referências: Baseado na RdN04, RdN05 e HdU05.
 * **Critérios de Aceitação:**
 ```gherkin
 Funcionalidade: Validação de privilégios de Administrador e Autorização
@@ -75,6 +79,7 @@ Cenário: Usuário sem permissão tenta excluir um evento
 * **Identificador:** RF05
 * **Classificação:** Funcional
 * **Descrição:** O sistema deve consultar o banco de dados e renderizar os agendamentos futuros do paciente em formato de lista ou calendário, filtrando os resultados com base no identificador do paciente acessado.
+* Referências: Baseado na HdU02.
 * **Critérios de Aceitação:**
 ```gherkin
 Funcionalidade: Listagem de consultas futuras
