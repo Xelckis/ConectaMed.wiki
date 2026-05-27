@@ -79,7 +79,7 @@ Esta página centraliza os links para todos os casos de teste modelados individu
 - [[v2 - CT-PE-02]]
 
 ### 🔹 Análise de Valor de Borda
-- [[v2 - CT-AVB-01]]
+- [[v2 ‐ CT‐AVB‐01]]
 - [[v2 - CT-AVB-02]]
 
 ### 🔹 Tabela de Decisão
