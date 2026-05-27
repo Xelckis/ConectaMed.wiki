@@ -1,4 +1,4 @@
-# 📌 Análise e Controle de Risco de Produto (v2)
+# 📌 Análise e Controle de Risco de Produto (Gustavo Pinto Braz de Lima)
 
 Esta página documenta a análise FMEA (Failure Mode and Effects Analysis) do aplicativo de gestão de agendamentos médicos, identificando os principais modos de falha do produto, seus efeitos, causas, índices de risco e ações de controle.
 
@@ -31,3 +31,16 @@ Esta página documenta a análise FMEA (Failure Mode and Effects Analysis) do ap
 ## 🎯 Prioridade de tratamento
 
 F2 > F3 > F1 > F4 > F5 (ordenado por RPN)
+
+
+# 📌 Análise e Controle de Risco de Produto (Guilherme Martins Cezário Guimarães)
+
+## Tabela FMEA
+
+| ID | Função do Sistema | Modo de Falha | Efeito da Falha | Causa Potencial | S | O | D | RPN | Ação Recomendada |
+|---|---|---|---|---|---|---|---|---|---|
+| FMEA-06 | Controle ADM | ADM sem acesso total | Impossibilidade de gerenciamento global da agenda | Regra de privilégio incorreta | 7 | 3 | 5 | 105 | Testes de role administrativa |
+| FMEA-07 | Interface do usuário | Formulário aceitar campos inválidos | Dados inconsistentes na agenda médica | Falta de validação frontend | 6 | 6 | 3 | 108 | Validação client-side e server-side |
+| FMEA-08 | Sistema de autenticação | Sessão expirada sem aviso | Perda de dados digitados pelo usuário | Tratamento incorreto de token JWT | 5 | 5 | 5 | 125 | Testes de expiração JWT |
+| FMEA-09 | Compartilhamento de agenda | Permissões não serem persistidas | Usuários errados acessam eventos médicos | Erro relacional no banco de dados | 9 | 3 | 5 | 135 | Testes de integridade relacional |
+| FMEA-10 | Consulta de eventos futuros | Ordenação incorreta da agenda | Confusão na rotina médica do paciente | Erro de ordenação temporal | 5 | 4 | 4 | 80 | Testes unitários de ordenação |
