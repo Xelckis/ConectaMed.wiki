@@ -15,20 +15,20 @@ Esta página centraliza os links para todos os casos de teste modelados individu
 ## 🧪 Casos de Teste por Técnica
 
 ### 🔹 Partição de Equivalência
-- [[v2 - CT-PE-01]]
-- [[v2 - CT-PE-02]]
+- [[v2 ‐ CT‐PE‐01]]
+- [[v2 ‐ CT‐PE‐02]]
 
 ---
 
 ### 🔹 Análise de Valor de Borda
-- [[v2 - CT-AVB-01]]
-- [[v2 - CT-AVB-02]]
+- [[v2 ‐ CT‐AVB‐01]]
+- [[v2 ‐ CT‐AVB‐02]]
 
 ---
 
 ### 🔹 Tabela de Decisão
-- [[v2 - CT-TD-01]]
-- [[v2 - CT-TD-02]]
+- [[v2 ‐ CT‐TD‐01]]
+- [[v2 ‐ CT‐TD‐02]]
 
 ---
 
@@ -36,15 +36,15 @@ Esta página centraliza os links para todos os casos de teste modelados individu
 
 Antes de criar novos casos de teste, utilize o modelo padrão:
 
-👉 [[v2 - Modelo de Caso de Teste]]
+- [[v2 ‐ Modelo de Caso de Teste]]
 
 ---
 
 ## 🔗 Navegação rápida
 
-- [[v2 - Análise e Controle de Risco de Produto]]
-- [[v2 - Controle de Risco]]
-- [[v2 - Monitoramento: Rastreabilidade]]
+- [[v2 ‐ Análise e Controle de Risco de Produto]]
+- [[v2 ‐ Controle de Risco]]
+- [[v2 ‐ Monitoramento: Rastreabilidade]]  
 
 ---
 
@@ -99,7 +99,7 @@ Antes de criar novos casos de teste, utilize o modelo padrão:
 ## 🔗 Navegação rápida
 
 - [[v2 ‐ Análise e Controle de Risco de Produto]]
-- [[v2 - Controle de Risco]]
+- [[v2 ‐ Controle de Risco]]
 - [[v2 ‐ Monitoramento: Rastreabilidade]]  
 
 ---
