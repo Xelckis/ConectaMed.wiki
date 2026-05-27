@@ -1,4 +1,4 @@
-# 📌 Modelo de Caso de Teste (v2)
+# 📌 Modelo de Caso de Teste (Gustavo Pinto Braz de Lima)
 
 ## Template
 
