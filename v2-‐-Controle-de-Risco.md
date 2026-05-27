@@ -1,4 +1,4 @@
-# 📌 Controle de Risco (v2)
+# 📌 Controle de Risco (Gustavo Pinto Braz de Lima)
 
 Esta página descreve as ações de controle baseadas em teste para cada modo de falha identificado na análise FMEA.
 
@@ -45,3 +45,40 @@ Criar consulta e verificar se todos os membros recebem notificação.
 **Modo de falha:** F5
 
 Garantir que convite não possa ser aceito e recusado ao mesmo tempo.
+
+
+
+# 📌 Controle de Risco (Guilherme Martins Cezário Guimarães)
+
+### TF6 — Teste de permissão administrativa  
+Modo de falha: F6
+
+Validar que usuários com perfil ADM consigam editar ou excluir qualquer agendamento, independentemente das restrições definidas pelo autor do evento.
+
+---
+
+### TF7 — Teste de validação de campos obrigatórios  
+Modo de falha: F7
+
+Submeter formulários com campos vazios, datas inválidas e horários inconsistentes, verificando se o sistema bloqueia o cadastro e exibe mensagens de erro apropriadas.
+
+---
+
+### TF8 — Teste de expiração de sessão  
+Modo de falha: F8
+
+Simular expiração do token JWT durante o preenchimento de um formulário e verificar se o sistema solicita nova autenticação sem corromper dados persistidos.
+
+---
+
+### TF9 — Teste de persistência de permissões  
+Modo de falha: F9
+
+Criar agendamento com permissões específicas de edição/exclusão e verificar se apenas usuários autorizados conseguem modificar o evento após persistência no banco de dados.
+
+---
+
+### TF10 — Teste de ordenação cronológica  
+Modo de falha: F10
+
+Cadastrar múltiplos agendamentos futuros em datas diferentes e validar se o sistema exibe os eventos em ordem cronológica correta.
