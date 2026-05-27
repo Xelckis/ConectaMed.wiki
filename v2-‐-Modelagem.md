@@ -98,9 +98,9 @@ Antes de criar novos casos de teste, utilize o modelo padrão:
 
 ## 🔗 Navegação rápida
 
-- [[v2 - Análise e Controle de Risco de Produto]]
+- [[v2 ‐ Análise e Controle de Risco de Produto]]
 - [[v2 - Controle de Risco]]
-- [[v2 - Monitoramento: Rastreabilidade]]  
+- [[v2 ‐ Monitoramento: Rastreabilidade]]  
 
 ---
 
