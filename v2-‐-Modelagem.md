@@ -1,4 +1,4 @@
-# 📌 Modelagem de Casos de Teste (v2)
+# 📌 Modelagem de Casos de Teste (Gustavo Pinto Braz de Lima)
 
 Esta página centraliza os links para todos os casos de teste modelados individualmente, organizados por técnica de teste de caixa preta utilizada.
 
