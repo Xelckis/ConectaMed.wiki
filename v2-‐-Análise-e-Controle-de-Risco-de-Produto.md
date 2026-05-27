@@ -35,12 +35,28 @@ F2 > F3 > F1 > F4 > F5 (ordenado por RPN)
 
 # 📌 Análise e Controle de Risco de Produto (Guilherme Martins Cezário Guimarães)
 
-## Tabela FMEA
+Esta seção documenta os modos de falha identificados para o aplicativo de gestão de agendamentos médicos, considerando riscos relacionados à autenticação, integridade da agenda, persistência de permissões e consistência das informações exibidas aos usuários.
 
-| ID | Função do Sistema | Modo de Falha | Efeito da Falha | Causa Potencial | S | O | D | RPN | Ação Recomendada |
+## 📊 Tabela FMEA
+
+| ID | Função do Produto | Modo de Falha | Efeito da Falha | Causa Raiz | S | O | D | RPN | Ação Recomendada |
 |---|---|---|---|---|---|---|---|---|---|
-| FMEA-06 | Controle ADM | ADM sem acesso total | Impossibilidade de gerenciamento global da agenda | Regra de privilégio incorreta | 7 | 3 | 5 | 105 | Testes de role administrativa |
-| FMEA-07 | Interface do usuário | Formulário aceitar campos inválidos | Dados inconsistentes na agenda médica | Falta de validação frontend | 6 | 6 | 3 | 108 | Validação client-side e server-side |
-| FMEA-08 | Sistema de autenticação | Sessão expirada sem aviso | Perda de dados digitados pelo usuário | Tratamento incorreto de token JWT | 5 | 5 | 5 | 125 | Testes de expiração JWT |
-| FMEA-09 | Compartilhamento de agenda | Permissões não serem persistidas | Usuários errados acessam eventos médicos | Erro relacional no banco de dados | 9 | 3 | 5 | 135 | Testes de integridade relacional |
-| FMEA-10 | Consulta de eventos futuros | Ordenação incorreta da agenda | Confusão na rotina médica do paciente | Erro de ordenação temporal | 5 | 4 | 4 | 80 | Testes unitários de ordenação |
+| F6 | Controle de privilégios administrativos (HdU05) | Usuário ADM não consegue editar agendamentos restritos | Impossibilidade de gerenciamento global da agenda médica | Falha na verificação da role ADM no backend | 7 | 3 | 5 | 105 | Implementar testes de permissão administrativa para operações de edição e exclusão (TF6) |
+| F7 | Validação de formulários de consulta (RF01) | Sistema aceita campos inválidos ou vazios no cadastro de consulta | Dados inconsistentes armazenados na agenda médica | Ausência de validação frontend/backend | 6 | 6 | 3 | 108 | Implementar validações obrigatórias e testes de entrada inválida (TF7) |
+| F8 | Sistema de autenticação e sessão | Sessão expira sem aviso durante preenchimento de formulário | Perda de informações digitadas pelo usuário | Tratamento inadequado do token JWT e ausência de renovação de sessão | 5 | 5 | 5 | 125 | Realizar testes de expiração de sessão e tratamento de autenticação (TF8) |
+| F9 | Persistência de permissões por agendamento (RF03) | Permissões de edição/exclusão não são corretamente salvas | Usuários não autorizados acessam ou modificam consultas | Erro na persistência relacional entre usuários e agendamentos | 9 | 3 | 5 | 135 | Executar testes de integridade relacional e persistência de permissões (TF9) |
+| F10 | Listagem cronológica de consultas futuras (RF05) | Agenda exibe consultas fora da ordem correta | Confusão na organização da rotina médica | Erro na ordenação temporal das consultas | 5 | 4 | 4 | 80 | Implementar testes unitários de ordenação cronológica da agenda (TF10) |
+
+S = Severidade | O = Ocorrência | D = Detecção | RPN = S × O × D
+
+## 📈 Matriz FMEA — Severidade × Ocorrência
+
+| Zona | Critério | Modos de Falha |
+|---|---|---|
+| 🔴 Alto risco | S ≥ 7 ou O ≥ 7 | F6, F9 |
+| 🟡 Médio risco | S entre 4–6 e O entre 4–6 | F7, F8, F10 |
+| 🟢 Baixo risco | S ≤ 3 e O ≤ 3 | — |
+
+## 🎯 Prioridade de tratamento
+
+F9 > F8 > F7 > F6 > F10 (ordenado por RPN)
