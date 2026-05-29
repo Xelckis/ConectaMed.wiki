@@ -84,7 +84,7 @@ Validar o cadastro de novos usuários no sistema.
 
 * Usuário cadastrado com sucesso
 * Retorno HTTP 201 ou 200
-* Dados persistidos no banco PostgreSQL
+* Dados persistidos no banco 
 
 ### Critérios de Validação
 
