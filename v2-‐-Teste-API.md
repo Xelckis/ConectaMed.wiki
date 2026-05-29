@@ -6,7 +6,7 @@ Validar o funcionamento da API do projeto ConectaMed, garantindo que os endpoint
 
 ---
 
-# Tecnologias Identificadas
+
 
 A API foi desenvolvida utilizando:
 
