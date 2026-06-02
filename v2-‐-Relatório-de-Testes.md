@@ -101,3 +101,89 @@ Aprovado
 ## Conclusão
 
 Os testes realizados no endpoint de autenticação demonstraram que a API responde corretamente às requisições previstas, realiza a validação das credenciais e protege adequadamente o acesso às funcionalidades autenticadas.
+
+
+# Relatório de Teste (Gustavo Pinto Braz de Lima)
+
+## Projeto
+
+ConectaMed
+
+## Funcionalidade
+
+Validação de acesso à rota protegida /perfil
+
+## Ambiente
+
+* Golang
+* Gin Framework
+* PostgreSQL
+* Postman
+
+## Caso de Teste CT-01
+
+Token válido
+
+Resultado esperado:
+
+HTTP 200
+
+Resultado obtido:
+
+HTTP 200
+
+Status:
+
+Aprovado
+
+---
+
+## Caso de Teste CT-02
+
+Token ausente
+
+Resultado esperado:
+
+HTTP 401
+
+Resultado obtido:
+
+HTTP 401
+
+Status:
+
+Aprovado
+
+---
+
+## Caso de Teste CT-03
+
+Token inválido
+
+Resultado esperado:
+
+HTTP 401
+
+Resultado obtido:
+
+HTTP 401
+
+Status:
+
+Aprovado
+
+---
+
+## Evidência
+
+Resposta retornada pela API para token inválido:
+
+```json
+{
+  "error": "token inválido"
+}
+```
+
+## Conclusão
+
+Os testes executados demonstraram que a rota protegida está validando corretamente os tokens JWT e impedindo acessos não autorizados.
