@@ -236,3 +236,92 @@ A API deve:
 * Validar usuários corretamente
 * Impedir acessos não autorizados
 * Manter comunicação estável com PostgreSQL
+
+
+# Modelagem de Teste de API – Endpoint Perfil (Gustavo Pinto Braz de Lima)
+
+## Técnica Aplicada
+
+Particionamento de Equivalência
+
+## Objetivo
+
+Validar o comportamento da rota protegida responsável por retornar os dados do usuário autenticado.
+
+Endpoint:
+
+GET /api/v1/perfil
+
+## Classes de Equivalência
+
+### Classe Válida
+
+Token JWT válido.
+
+Resultado esperado:
+
+* HTTP 200
+* Acesso autorizado
+
+### Classe Inválida 1
+
+Token JWT ausente.
+
+Resultado esperado:
+
+* HTTP 401 Unauthorized
+
+### Classe Inválida 2
+
+Token JWT inválido.
+
+Resultado esperado:
+
+* HTTP 401 Unauthorized
+
+### Classe Inválida 3
+
+Token JWT expirado.
+
+Resultado esperado:
+
+* HTTP 401 Unauthorized
+
+## Casos de Teste
+
+### CT-01
+
+Token válido
+
+Resultado esperado:
+
+HTTP 200
+
+### CT-02
+
+Token ausente
+
+Resultado esperado:
+
+HTTP 401
+
+### CT-03
+
+Token inválido
+
+Resultado esperado:
+
+HTTP 401
+
+### CT-04
+
+Token expirado
+
+Resultado esperado:
+
+HTTP 401
+
+## Critério de Aceitação
+
+A API deve permitir acesso somente para usuários autenticados por meio de um token JWT válido.
+
