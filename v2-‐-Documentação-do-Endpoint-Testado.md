@@ -68,3 +68,61 @@ Status Code: 400 Bad Request
 ## Objetivo do Teste
 
 Validar o processo de autenticação e emissão do token JWT.
+
+# Documentação do Endpoint Perfil  (Gustavo Pinto Braz de Lima)
+
+## Endpoint
+
+GET /api/v1/perfil
+
+## Descrição
+
+Endpoint protegido por autenticação JWT.
+
+Retorna informações do usuário autenticado quando o token enviado é válido.
+
+## URL
+
+http://localhost:8080/api/v1/perfil
+
+## Método
+
+GET
+
+## Header Obrigatório
+
+Authorization: Bearer {token}
+
+## Exemplo
+
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+
+## Resposta de Sucesso
+
+Status Code: 200
+
+```json
+{
+  "message": "Acesso autorizado!",
+  "seu_id_no_banco_de_dados": "123"
+}
+```
+
+## Resposta de Erro
+
+Status Code: 401 Unauthorized
+
+```json
+{
+  "error": "token inválido"
+}
+```
+
+## Segurança
+
+A rota utiliza o middleware AuthMiddleware(), responsável pela validação do JWT antes da execução da requisição.
+
+## Objetivo do Endpoint
+
+Garantir que apenas usuários autenticados possam acessar informações protegidas do sistema.
+
