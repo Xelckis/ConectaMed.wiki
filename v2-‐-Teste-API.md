@@ -1,4 +1,4 @@
-# Modelagem de Teste de API — ConectaMed
+# Modelagem de Teste de API — ConectaMed (Gustavo Pinto Braz de Lima)
 
 ## Objetivo
 
