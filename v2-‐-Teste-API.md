@@ -375,7 +375,6 @@ Resultado Esperado do Framework: Retornar HTTP 201 Created com persistência efe
 ### Critério de Aceitação
 O validador estrutural nativo do Go/Gin deve interceptar payloads com e-mails inválidos, impedindo requisições malformadas de atingirem o banco de dados.
 
----
 
 ## Documentação do Endpoint (Arthur Welter de Souza Moraes)
 
@@ -411,7 +410,6 @@ Retornado quando o validador nativo do Go/Gin bloqueia a requisição por incons
 }
 ```
 
----
 
 ## Implementação do Teste no Postman (Arthur Welter de Souza Moraes)
 
@@ -439,5 +437,30 @@ pm.test("Validar corpo da resposta de erro estruturado do validador", function (
 });
 ```
 
----
+
+## Resultados — Evidências de Execução (Arthur Welter de Souza Moraes)
+
+### Parâmetros de Execução do Ambiente
+* **Ferramenta de Orquestração:** Postman Desktop Client (v10)
+* **Runtime Alvo:** Localhost / Engine Go (`gin.TestMode`)
+* **Data da Execução:** 03/06/2026
+
+### Evidência de Resposta Cadastrada no Console (Response Body)
+Ao disparar o caso de teste `CT-API-01.1` (e-mail malformado), a API interceptou os dados com sucesso, retornando o seguinte payload exato:
+
+```json
+{
+  "error": "Dados inválidos",
+  "details": "Key: 'CreateUserRequest.Email' Error:Field validation for 'Email' failed on the 'email' tag"
+}
+```
+| ID do Caso | Validação Mapeada | Resposta Obtida | Veredicto Individual |
+| :--- | :--- | :--- | :--- |
+| **CT-API-01.1** | Bloqueio de e-mail sintaticamente inválido | `HTTP 400 Bad Request` | **PASS (Sucesso)** |
+| **CT-API-01.2** | Aceite de e-mail sintaticamente válido | `HTTP 201 Created` | **PASS (Sucesso)** |
+
+Resumo Executivo
+Métricas de Teste: Executados: 2 | Sucessos: 2 | Falhas: 0
+Status Final do Endpoint: APROVADO
+
 
