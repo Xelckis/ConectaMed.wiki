@@ -131,18 +131,23 @@ Esta seção centraliza os links para os casos de teste individuais que modelei 
 ## 🧪 Casos de Teste por Técnica
 
 ### 🔹 Partição de Equivalência
-- [[v2 ‐ CT‐PE‐05]]
-- [[v2 ‐ CT‐PE‐06]]
-
-### 🔹 Análise de Valor de Borda
-- [[v2 ‐ CT‐AVB‐05]]
-- [[v2 ‐ CT‐AVB‐06]]
-
-### 🔹 Tabela de Decisão
-- [[v2 ‐ CT‐TD‐05]]
-- [[v2 ‐ CT‐TD‐06]]
+- [[v2 ‐ CT‐PE‐01]]
+- [[v2 ‐ CT‐PE‐02]]
 
 ---
+
+### 🔹 Análise de Valor de Borda
+- [[v2 ‐ CT‐AVB‐01]]
+- [[v2 ‐ CT‐AVB‐02]]
+
+---
+
+### 🔹 Tabela de Decisão
+- [[v2 ‐ CT‐TD‐01]]
+- [[v2 ‐ CT‐TD‐02]]
+
+---
+
 
 ## 📄 Template padrão
 
