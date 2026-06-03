@@ -358,20 +358,19 @@ Endereço de e-mail com sintaxe incorreta ou malformada (ausência do caractere 
   "email": "email-invalido",
   "password": "Password123"
 }
-
+```
 Resultado Esperado do Framework: Retornar HTTP 400 Bad Request contendo a mensagem de rejeição no binding estrutural.
 
-### CT-API-01.2 (Classe Válida - C1)
-Payload JSON Enviado:
+### CT-API-01.1 (Classe válida - C1)
+* **Payload JSON Enviado:**
 ```json
 {
   "name": "Maria Silva",
   "email": "maria@conectamed.com.br",
   "password": "Password123"
 }
+```
 Resultado Esperado do Framework: Retornar HTTP 201 Created com persistência efetuada com sucesso.
 
 ### Critério de Aceitação
 O validador estrutural nativo do Go/Gin deve interceptar payloads com e-mails inválidos, impedindo requisições malformadas de atingirem o banco de dados.
-
----
