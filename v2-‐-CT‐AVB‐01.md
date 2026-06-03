@@ -65,7 +65,7 @@ O sistema deve salvar com sucesso a string de 500 caracteres. Ao tentar submeter
 [ ] Aprovado [ ] Reprovado [X] Pendente
 
 ---
-# # CT-F3-01 — Persistência de alteração de consulta (João Aparecido Ferreira Neto)
+# # CT-AVB-01 — Persistência de alteração de consulta (João Aparecido Ferreira Neto)
 
 ## Técnica
 
