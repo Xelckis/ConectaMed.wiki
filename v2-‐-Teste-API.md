@@ -464,3 +464,47 @@ Resumo Executivo
 * Status Final do Endpoint: APROVADO
 
 
+# Modelagem de Teste de API – Endpoint Cadastro / Campo Senha (Arthur Welter de Souza Moraes)
+
+## Técnica Aplicada
+Análise do Valor de Borda (AVB)
+
+## Objetivo
+Validar os limites críticos do campo de senha (`password`) no cadastro de usuários, garantindo que o sistema aplique a regra de negócio de tamanho mínimo de 6 caracteres.
+
+Endpoint:
+POST /api/v1/users/register
+
+## Limites e Valores de Borda Analisados
+Considerando o limite inferior de **6 caracteres** para uma senha válida:
+* **Valor abaixo do limite (Invalidez):** 5 caracteres (Limite - 1)
+* **Valor exatamente no limite (Validez):** 6 caracteres (Limite)
+
+## Casos de Teste Mapeados
+
+### CT-API-02.1 (Valor de Borda Inválido — 5 caracteres)
+* **Payload JSON Enviado:**
+```json
+{
+  "name": "Arthur Moraes",
+  "email": "arthur.borda@conectamed.com",
+  "password": "12345"
+}
+```
+Resultado Esperado do Framework: Retornar HTTP 400 Bad Request (Mensagem de erro de validação de tamanho mínimo).
+
+### CT-API-02.2 (Valor de Borda Válido — 6 caracteres)
+* **Payload JSON Enviado:**
+```json
+{
+  "name": "Arthur Moraes",
+  "email": "arthur.borda@conectamed.com",
+  "password": "123456"
+}
+```
+Resultado Esperado do Framework: Retornar HTTP 201 Created (Sucesso na persistência).
+
+### Critério de Aceitação
+O sistema não deve permitir em hipótese alguma o registro de contas com senhas inferiores a 6 caracteres, devolvendo o erro adequado no binding.
+
+
