@@ -508,7 +508,7 @@ Resultado Esperado do Framework: Retornar HTTP 201 Created (Sucesso na persistê
 O sistema não deve permitir em hipótese alguma o registro de contas com senhas inferiores a 6 caracteres, devolvendo o erro adequado no binding.
 
 
-## Documentação do Endpoint – Validação de Senha (Arthur Welter de Souza Moraes)
+## Documentacao do Endpoint Validacao de Senha (Arthur Welter de Souza Moraes)
 
 ### Descrição
 O endpoint `/users/register` possui uma camada de validação estrutural (`binding:"required,min=6"`) na struct de recebimento de dados do Go, responsável por garantir o tamanho mínimo seguro do campo de senha antes de enviar a requisição para a camada de banco de dados.
@@ -541,5 +541,3 @@ Retornado quando a validação do tamanho mínimo da senha falha na struct do Go
   "details": "Key: 'CreateUserRequest.Password' Error:Field validation for 'Password' failed on the 'min' tag"
 }
 ```
-
-
