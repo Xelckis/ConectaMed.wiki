@@ -107,8 +107,9 @@ F13 > F14 = F15 > F11 > F12 (ordenado por RPN)
 ## 📚 Referências Metodológicas
 * CARPINETTI, Luiz Cesar Ribeiro. **Gestão da qualidade**. São Paulo: Atlas, 2016.
 * LOZADA, Gisele; AFFONSO, Ligia M. F; PEZZATTO, Alan T. **Sistema de controle da qualidade**. Porto Alegre: SAGAH, 2018.
+---
 
-Análise e Controle de Risco de Produto (João Aparecido Ferreira Neto )
+# **Análise e Controle de Risco de Produto (João Aparecido Ferreira Neto )**
 
 Esta página documenta a análise FMEA (Failure Mode and Effects Analysis) do aplicativo de gestão de agendamentos médicos, identificando os principais modos de falha do produto, seus efeitos, causas, índices de risco e ações de controle.
 ## 📊 Tabela FMEA
