@@ -410,3 +410,36 @@ Retornado quando o validador nativo do Go/Gin bloqueia a requisição por incons
   "details": "Key: 'CreateUserRequest.Email' Error:Field validation for 'Email' failed on the 'email' tag"
 }
 ```
+
+---
+
+## Implementação do Teste no Postman (Arthur Welter de Souza Moraes)
+
+### Configuração da Requisição
+* **Método:** `POST`
+* **URL:** `http://localhost:8080/api/v1/users/register`
+* **Body Tipo:** `raw` -> `JSON`
+
+### Scripts de Asserção Automatizada (Aba 'Tests' do Postman)
+Os testes abaixo validam se o comportamento real do framework Gin-Gonic bate exatamente com as regras de negócio de tratamento de e-mail malformado.
+
+```javascript
+// Teste 1: Validação do Status Code de Erro Sintático
+pm.test("Status code deve ser HTTP 400 Bad Request", function () {
+    pm.response.to.have.status(400);
+});
+
+// Teste 2: Validação do Contrato JSON de Resposta do Framework Gin
+pm.test("Validar corpo da resposta de erro estruturado do validador", function () {
+    var jsonData = pm.response.json();
+    
+    // Verifica a chave principal de erro mapeada no handler
+    pm.expect(jsonData.error).to.eql("Dados inválidos");
+    
+    // Verifica se os detalhes apontam especificamente para a falha na tag email da struct
+    pm.expect(jsonData.details).to.include("CreateUserRequest.Email");
+});
+```
+
+---
+
