@@ -82,16 +82,30 @@ Esta página documenta a análise FMEA (Failure Mode and Effects Analysis) do ap
 
 ---
 
-## 📈 Matriz FMEA — Severidade × Ocorrência
+### 📊 Matriz Gráfica FMEA (Severidade vs Ocorrência)
 
-| Zona | Critério | Modos de Falha |
-|------|----------|---------------|
-| 🔴 Alto risco | S ≥ 7 ou O ≥ 7 | F11, F12, F14 |
-| 🟡 Médio risco | S entre 4–6 e O entre 4–6 | F13, F15 |
-| 🟢 Baixo risco | S ≤ 3 e O ≤ 3 | — |
+| Severidade (S) \ Ocorrência (O) | 1 (Remota) | 2 (Baixa) | 3 (Moderada) | 4 (Alta) | 5 (Muito Alta) |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| **9-10 (Catastrófica)** | | **F11** | | | |
+| **7-8 (Alta)** | | | **F12**, **F14** | | |
+| **5-6 (Média)** | | | | **F13**, **F15** | |
+| **3-4 (Baixa)** | | | | | |
+| **1-2 (Insignificante)** | | | | | |
+
+> **Legenda de Riscos:** > * Crítico/Alto Risco (Quadrantes Superiores Direitos)
+> * Médio Risco (Quadrantes Centrais)
+> * Baixo Risco (Quadrantes Inferiores Esquerdos)
 
 ---
 
 ## 🎯 Prioridade de tratamento
 
 F13 > F14 = F15 > F11 > F12 (ordenado por RPN)
+
+---
+
+---
+
+## 📚 Referências Metodológicas
+* CARPINETTI, Luiz Cesar Ribeiro. **Gestão da qualidade**. São Paulo: Atlas, 2016.
+* LOZADA, Gisele; AFFONSO, Ligia M. F; PEZZATTO, Alan T. **Sistema de controle da qualidade**. Porto Alegre: SAGAH, 2018.
