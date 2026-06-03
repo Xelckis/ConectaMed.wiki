@@ -63,3 +63,43 @@ O sistema deve salvar com sucesso a string de 500 caracteres. Ao tentar submeter
 
 ## Resultado obtido
 [ ] Aprovado [ ] Reprovado [X] Pendente
+
+---
+# # CT-F3-01 — Persistência de alteração de consulta (João Aparecido Ferreira Neto)
+
+## Técnica
+
+AVB
+
+## Referência
+
+Requisito: R4
+Falha: F3
+
+## Objetivo
+
+Validar que alterações realizadas em uma consulta sejam armazenadas corretamente pelo sistema.
+
+## Pré-condições
+
+Existe uma consulta cadastrada no sistema.
+
+## Dados de entrada
+
+Consulta original: 10h00 – 11h00
+Novo horário: 14h00 – 15h00
+
+## Passos
+
+1. Acessar uma consulta existente.
+2. Alterar a data ou horário da consulta.
+3. Salvar as alterações.
+4. Atualizar a página ou realizar novo acesso ao sistema.
+
+## Resultado
+
+O sistema deve manter as alterações realizadas, exibindo os novos dados da consulta após o recarregamento.
+
+## Resultado
+
+[ ] Aprovado   [ ] Reprovado   [X] Pendente
