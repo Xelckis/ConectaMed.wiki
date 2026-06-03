@@ -541,3 +541,40 @@ Retornado quando a validação do tamanho mínimo da senha falha na struct do Go
   "details": "Key: 'CreateUserRequest.Password' Error:Field validation for 'Password' failed on the 'min' tag"
 }
 ```
+
+
+# Modelagem de Teste de Interface de Usuario - Tela de Login (Arthur Welter de Souza Moraes)
+
+## Técnica Aplicada
+Particionamento de Equivalência
+
+## Objetivo
+Validar o comportamento visual e o controle de acesso da interface gráfica na tela de Login do sistema ConectaMed, garantindo que o usuário receba o feedback correto ao tentar se autenticar.
+
+## Classes de Equivalência (Interface Gráfica)
+
+### Classe Valida (C1)
+Campos preenchidos com credenciais corretas e cadastradas no banco de dados.
+* **Resultado esperado na UI:** Redirecionar o usuário para a Dashboard interna do sistema e exibir mensagem de sucesso.
+
+### Classe Invalida (C2)
+Campos preenchidos com credenciais incorretas ou inexistentes.
+* **Resultado esperado na UI:** Permanecer na tela de login e exibir uma mensagem de alerta visível: "Usuário ou senha incorretos".
+
+## Casos de Teste de UI Mapeados
+
+### CT-UI-01.1 (Classe Invalida — Feedback de Erro)
+* **Ações na Interface:** 1. Preencher o campo de input "E-mail" com `usuario.invalido@conectamed.com`.
+  2. Preencher o campo "Senha" com `senhaErrada123`.
+  3. Clicar no botão "Entrar".
+* **Resultado Esperado na UI:** Exibição de um alerta (Toast ou Banner de erro) na tela com o texto "Usuário ou senha incorretos". O redirecionamento não deve acontecer.
+
+### CT-UI-01.2 (Classe Valida — Acesso Concedido)
+* **Ações na Interface:**
+  1. Preencher o campo de input "E-mail" com `teste@conectamed.com`.
+  2. Preencher o campo "Senha" com `123456`.
+  3. Clicar no botão "Entrar".
+* **Resultado Esperado na UI:** Transição de tela imediata para a rota `/dashboard` com carregamento do perfil do usuário.
+
+## Criterio de Aceitacao
+A interface deve guiar o usuário de forma clara, impedindo acessos inválidos sem travar a aplicação e fornecendo mensagens de erro amigáveis na tela.
