@@ -82,3 +82,25 @@ Validar o comportamento da interface de busca ou filtragem de usuários (ou camp
 
 ## Critério de Aceitação
 O sistema deve validar o comprimento do campo de entrada em tempo real ou no envio, impedindo o processamento de entradas que não pertençam à classe válida (C1).
+
+
+## Relatório de Execução — Teste de Validação de Nome (Arthur Welter de Souza Moraes)
+
+### Parâmetros de Execução
+* **Ferramenta:** Robot Framework
+* **Suíte:** `validacao_nome.robot`
+* **Data da Execução:** 03/06/2026
+
+### Quadro de Resultados
+| Caso de Teste | Objetivo | Resultado | Status |
+| :--- | :--- | :--- | :--- |
+| **CT-UI-06** | Nome Válido (3-50 chars) | Cadastro realizado | **PASS** |
+| **CT-UI-07** | Nome Curto (<3 chars) | Erro: Nome muito curto | **PASS** |
+| **CT-UI-08** | Nome Longo (>50 chars) | Erro: Nome muito longo | **PASS** |
+
+### Evidências
+* [Relatório Executivo (report.html)](https://github.com/Xelckis/ConectaMed/blob/main/testes_ui/report.html)
+* [Log Detalhado (log.html)](https://github.com/Xelckis/ConectaMed/blob/main/testes_ui/log.html)
+
+### Conclusão
+Os testes validaram com sucesso os limites de contagem de caracteres do campo "Nome". O sistema exibiu as mensagens de erro esperadas para entradas fora do intervalo definido (Classe C2 e C3), confirmando a eficácia da interface na validação de dados de entrada.
