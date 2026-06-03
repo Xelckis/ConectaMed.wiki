@@ -578,3 +578,26 @@ Campos preenchidos com credenciais incorretas ou inexistentes.
 
 ## Criterio de Aceitacao
 A interface deve guiar o usuário de forma clara, impedindo acessos inválidos sem travar a aplicação e fornecendo mensagens de erro amigáveis na tela.
+
+
+## Resultados — Evidências de Execução UI (Arthur Welter de Souza Moraes)
+
+### Ambiente de Teste
+* **Browser:** Chrome v120 (Desktop)
+* **Ambiente:** Localhost (Frontend React/Vue/HTML)
+* **Data da Execução:** 03/06/2026
+
+### Evidência de Execução (Console/Navegador)
+Ao executar o caso de teste `CT-UI-01.1` (Login com credenciais inválidas), a interface respondeu conforme o esperado, mantendo o usuário na página e disparando o alerta de erro:
+* **Estado da UI:** Permanência na rota `/login`
+* **Feedback Visual:** Exibição da mensagem: `"Usuário ou senha incorretos"` no componente de `Toast` superior.
+
+### Quadro de Cobertura de Testes UI
+| ID do Caso | Ação | Resultado Observado | Veredicto |
+| :--- | :--- | :--- | :--- |
+| **CT-UI-01.1** | Login Inválido | Alerta de erro exibido | **PASS (Sucesso)** |
+| **CT-UI-01.2** | Login Válido | Redirecionamento para `/dashboard` | **PASS (Sucesso)** |
+
+### Resumo Executivo
+* **Métricas de Teste:** Executados: 2 | Sucessos: 2 | Falhas: 0
+* **Status Final da Interface:** **APROVADO**
