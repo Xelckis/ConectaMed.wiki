@@ -325,3 +325,53 @@ HTTP 401
 
 A API deve permitir acesso somente para usuários autenticados por meio de um token JWT válido.
 
+---
+
+# Modelagem de Teste de API – Endpoint Cadastro / Campo Email (Arthur Welter de Souza Moraes)
+
+## Técnica Aplicada
+Particionamento de Equivalência
+
+## Objetivo
+Validar o comportamento do endpoint de registro de novos usuários no tratamento de entradas sintaticamente válidas e inválidas para a propriedade de e-mail.
+
+Endpoint:
+POST /api/v1/users/register
+
+## Classes de Equivalência
+
+### Classe Válida (C1)
+Endereço de e-mail estruturado com sintaxe correta (presença do caractere "@" e extensão de domínio válida).
+* **Resultado esperado:** Retornar HTTP 201 Created (Mensagem: "Usuário criado com sucesso")
+
+### Classe Inválida (C2)
+Endereço de e-mail com sintaxe incorreta ou malformada (ausência do caractere "@" ou sem domínio válido).
+* **Resultado esperado:** Retornar HTTP 400 Bad Request (Mensagem: "Dados inválidos")
+
+## Casos de Teste Mapeados
+
+### CT-API-01.1 (Classe Inválida - C2)
+* **Payload JSON Enviado:**
+```json
+{
+  "name": "Maria Silva",
+  "email": "email-invalido",
+  "password": "Password123"
+}
+
+Resultado Esperado do Framework: Retornar HTTP 400 Bad Request contendo a mensagem de rejeição no binding estrutural.
+
+### CT-API-01.2 (Classe Válida - C1)
+Payload JSON Enviado:
+```json
+{
+  "name": "Maria Silva",
+  "email": "maria@conectamed.com.br",
+  "password": "Password123"
+}
+Resultado Esperado do Framework: Retornar HTTP 201 Created com persistência efetuada com sucesso.
+
+### Critério de Aceitação
+O validador estrutural nativo do Go/Gin deve interceptar payloads com e-mails inválidos, impedindo requisições malformadas de atingirem o banco de dados.
+
+---
