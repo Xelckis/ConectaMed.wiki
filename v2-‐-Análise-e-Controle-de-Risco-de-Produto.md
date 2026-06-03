@@ -60,3 +60,38 @@ S = Severidade | O = Ocorrência | D = Detecção | RPN = S × O × D
 ## 🎯 Prioridade de tratamento
 
 F9 > F8 > F7 > F6 > F10 (ordenado por RPN)
+
+***
+# 📌 Análise e Controle de Risco de Produto (Seu Nome Completo)
+
+Esta página documenta a análise FMEA (Failure Mode and Effects Analysis) do aplicativo de gestão de agendamentos médicos, identificando os principais modos de falha do produto, seus efeitos, causas, índices de risco e ações de controle.
+
+---
+
+## 📊 Tabela FMEA
+
+| ID  | Função do Produto | Modo de Falha | Efeito da Falha | Causa Raiz | S | O | D | RPN | Ação Recomendada |
+|-----|-------------------|---------------|-----------------|------------|---|---|---|-----|------------------|
+| F11 | Autenticação e Segurança de Dados (Requisitos) | Backend aceita caracteres especiais inesperados em campos de texto | Vazamento de dados confidenciais de pacientes ou corrupção total das tabelas do banco | Ausência de sanitização de inputs e falta de queries parametrizadas na API em Go (Vulnerabilidade a SQL Injection) | 9 | 2 | 5 | 90 | Implementar testes de segurança e invasão de API focados em injeção de scripts (TF11) |
+| F12 | Gerenciamento de Pacientes e Redes (Objetivo 1) | Exclusão de um paciente deixa registros de agendamentos órfãos e inconsistentes | Falha de integridade referencial; quebra de relatórios e erros inesperados ao listar agendas | Falha na configuração de restrições de chaves estrangeiras (FOREIGN KEY) ou ausência de soft delete no banco | 7 | 3 | 4 | 84 | Executar testes de integração simulando a remoção de entidades vinculadas e checando integridade do BD (TF12) |
+| F13 | Atualização Simultânea de Agendamentos (HdU01) | Dois cuidadores editam a mesma consulta ao mesmo tempo e o sistema sobrepõe os dados | Perda de dados de uma das alterações sem que o usuário saiba que sua modificação foi sobrescrita | Falha de concorrência no backend; ausência de travas otimistas ou pessimistas (locks) no banco de dados | 6 | 4 | 6 | 144 | Implementar testes de estresse concorrentes simulando requisições paralelas idênticas no mesmo milissegundo (TF13) |
+| F14 | Validação de Entrada no Backend (RF01) | API aceita payloads nulos ou tipos de dados incompatíveis no corpo da requisição | Quebra de execução do servidor (panic ou crash do backend), derrubando a API para os demais usuários | Ausência de um middleware de validação robusto de esquemas JSON no servidor em Go | 8 | 3 | 5 | 120 | Desenvolver testes de mutação de payload e fuzzing de API enviando payloads corrompidos para os endpoints (TF14) |
+| F15 | Consistência da Interface do Usuário (Plano de Qualidade) | Frontend não intercepta ou falha ao tratar erros 5xx retornados pela API | Tela do aplicativo congela, exibe uma página em branco (crash) ou entra em loop infinito de carregamento | Ausência de um componente de tratamento global de exceções (Error Boundary) na interface em React | 6 | 4 | 5 | 120 | Aplicar testes de componente simulando respostas de erro de servidor via Mock Service Worker no frontend (TF15) |
+
+> **S** = Severidade | **O** = Ocorrência | **D** = Detecção | **RPN** = S × O × D
+
+---
+
+## 📈 Matriz FMEA — Severidade × Ocorrência
+
+| Zona | Critério | Modos de Falha |
+|------|----------|---------------|
+| 🔴 Alto risco | S ≥ 7 ou O ≥ 7 | F11, F12, F14 |
+| 🟡 Médio risco | S entre 4–6 e O entre 4–6 | F13, F15 |
+| 🟢 Baixo risco | S ≤ 3 e O ≤ 3 | — |
+
+---
+
+## 🎯 Prioridade de tratamento
+
+F13 > F14 = F15 > F11 > F12 (ordenado por RPN)
