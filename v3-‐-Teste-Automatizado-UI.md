@@ -84,7 +84,7 @@ Validar o comportamento da interface de busca ou filtragem de usuários (ou camp
 O sistema deve validar o comprimento do campo de entrada em tempo real ou no envio, impedindo o processamento de entradas que não pertençam à classe válida (C1).
 
 
-## Relatório de Execução — Teste de Validação de Nome (Arthur Welter de Souza Moraes)
+## Relatorio de Execucao Teste de Validacao de Nome (Arthur Welter de Souza Moraes)
 
 ### Parâmetros de Execução
 * **Ferramenta:** Robot Framework
