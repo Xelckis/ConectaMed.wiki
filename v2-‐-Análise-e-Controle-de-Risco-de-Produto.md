@@ -62,7 +62,7 @@ S = Severidade | O = Ocorrência | D = Detecção | RPN = S × O × D
 F9 > F8 > F7 > F6 > F10 (ordenado por RPN)
 
 ***
-# 📌 Análise e Controle de Risco de Produto (Seu Nome Completo)
+# 📌 Análise e Controle de Risco de Produto (Arthur Welter de Souza Moraes)
 
 Esta página documenta a análise FMEA (Failure Mode and Effects Analysis) do aplicativo de gestão de agendamentos médicos, identificando os principais modos de falha do produto, seus efeitos, causas, índices de risco e ações de controle.
 
