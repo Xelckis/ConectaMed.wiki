@@ -424,19 +424,17 @@ Retornado quando o validador nativo do Go/Gin bloqueia a requisição por incons
 Os testes abaixo validam se o comportamento real do framework Gin-Gonic bate exatamente com as regras de negócio de tratamento de e-mail malformado.
 
 ```javascript
-// Teste 1: Validação do Status Code de Erro Sintático
+// teste 1
 pm.test("Status code deve ser HTTP 400 Bad Request", function () {
     pm.response.to.have.status(400);
 });
 
-// Teste 2: Validação do Contrato JSON de Resposta do Framework Gin
+// teste 2
 pm.test("Validar corpo da resposta de erro estruturado do validador", function () {
     var jsonData = pm.response.json();
     
-    // Verifica a chave principal de erro mapeada no handler
     pm.expect(jsonData.error).to.eql("Dados inválidos");
     
-    // Verifica se os detalhes apontam especificamente para a falha na tag email da struct
     pm.expect(jsonData.details).to.include("CreateUserRequest.Email");
 });
 ```
