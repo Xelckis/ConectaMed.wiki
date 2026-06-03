@@ -41,3 +41,39 @@ Consulta deve ser cadastrada com sucesso
 
 ## Resultado obtido
 [ ] Aprovado [ ] Reprovado [ ] Pendente
+
+---
+
+# CT-PE-01 — Cadastro de consulta com caracteres especiais (Arthur Welter de Souza Moraes)
+
+## Técnica
+PE
+
+## Referência
+Requisito: -  
+Falha: F11
+
+## Objetivo
+Validar o comportamento do backend ao receber caracteres especiais inesperados em campos de texto livre para mitigar riscos de injeção de scripts/SQL.
+
+## Pré-condições
+- Usuário autenticado
+- Paciente existente
+
+## Dados de entrada
+- Data: futura válida  
+- Horário: 14:00  
+- Especialidade: Cardiologia  
+- Local: Hospital X  
+- Observações (Campo Livre): `' OR '1'='1' --` (Classe inválida de teste de intrusão)
+
+## Passos
+1. Acessar tela de novo agendamento  
+2. Preencher o formulário com dados válidos e inserir a string maliciosa no campo de observações  
+3. Confirmar cadastro  
+
+## Resultado esperado
+O backend em Go deve sanitizar a string e persistir o dado estritamente como texto literal ou rejeitar a requisição com código HTTP 400 Bad Request, bloqueando execuções arbitrárias no banco de dados.
+
+## Resultado obtido
+[ ] Aprovado [ ] Reprovado [X] Pendente
