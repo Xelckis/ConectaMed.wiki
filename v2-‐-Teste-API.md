@@ -374,3 +374,39 @@ Resultado Esperado do Framework: Retornar HTTP 201 Created com persistência efe
 
 ### Critério de Aceitação
 O validador estrutural nativo do Go/Gin deve interceptar payloads com e-mails inválidos, impedindo requisições malformadas de atingirem o banco de dados.
+
+---
+
+## Documentação do Endpoint (Arthur Welter de Souza Moraes)
+
+### Descrição
+O endpoint `/users/register` é responsável por receber os payloads estruturados de cadastro, realizar o mapeamento sintático através da biblioteca do framework Gin e persistir o novo usuário no banco de dados.
+
+### Detalhes Técnicos da Requisição
+* **Método HTTP:** `POST`
+* **URL Completa:** `http://localhost:8080/api/v1/users/register`
+* **Headers Obrigatórios:** `Content-Type: application/json`
+
+### Respostas Estruturadas do Servidor
+
+#### 201 Created (Caso de Sucesso)
+Retornado quando todas as validações estruturais passam e o usuário é inserido com sucesso.
+```json
+{
+  "message": "Usuário criado com sucesso",
+  "user": {
+    "id": 1,
+    "name": "Maria Silva",
+    "email": "maria@conectamed.com.br"
+  }
+}
+```
+
+### 400 Bad Request (Caso de Falha no Schema)
+Retornado quando o validador nativo do Go/Gin bloqueia a requisição por inconsistência estrutural no campo de e-mail.
+```json
+{
+  "error": "Dados inválidos",
+  "details": "Key: 'CreateUserRequest.Email' Error:Field validation for 'Email' failed on the 'email' tag"
+}
+```
