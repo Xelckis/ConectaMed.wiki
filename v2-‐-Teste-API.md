@@ -460,7 +460,7 @@ Ao disparar o caso de teste `CT-API-01.1` (e-mail malformado), a API interceptou
 | **CT-API-01.2** | Aceite de e-mail sintaticamente válido | `HTTP 201 Created` | **PASS (Sucesso)** |
 
 Resumo Executivo
-Métricas de Teste: Executados: 2 | Sucessos: 2 | Falhas: 0
-Status Final do Endpoint: APROVADO
+* **Métricas de Teste: Executados: 2 | Sucessos: 2 | Falhas: 0
+* **Status Final do Endpoint: APROVADO
 
 
