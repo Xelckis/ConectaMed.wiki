@@ -57,3 +57,28 @@ Abaixo, seguem os artefatos gerados pelo Robot Framework após a execução da s
 
 ### Conclusão
 Os testes automatizados confirmaram a conformidade do fluxo de cadastro com as regras de negócio definidas. Não foram encontradas divergências entre o comportamento esperado e o observado na interface.
+
+
+# Modelagem de Teste Web — Particionamento de Equivalência (Arthur Welter de Souza Moraes)
+
+## Técnica Aplicada
+Particionamento de Equivalência
+
+## Objetivo
+Validar o comportamento da interface de busca ou filtragem de usuários (ou campo específico de input) no sistema, otimizando o número de casos de teste através da definição de classes válidas e inválidas.
+
+## Classes de Equivalência
+
+| Classe | Descrição | Exemplo de Entrada | Resultado Esperado |
+| :--- | :--- | :--- | :--- |
+| **C1 (Válida)** | Nome com 3 a 50 caracteres | "Arthur Moraes" | Busca realizada com sucesso |
+| **C2 (Inválida)** | Nome com < 3 caracteres | "Jo" | Erro: Nome muito curto |
+| **C3 (Inválida)** | Nome com > 50 caracteres | "A" repetido 51 vezes | Erro: Nome muito longo |
+
+## Casos de Teste Derivados
+* **CT-UI-06:** Teste com valor dentro da classe válida (C1).
+* **CT-UI-07:** Teste com valor limite inferior inválido (C2).
+* **CT-UI-08:** Teste com valor limite superior inválido (C3).
+
+## Critério de Aceitação
+O sistema deve validar o comprimento do campo de entrada em tempo real ou no envio, impedindo o processamento de entradas que não pertençam à classe válida (C1).
