@@ -508,3 +508,38 @@ Resultado Esperado do Framework: Retornar HTTP 201 Created (Sucesso na persistê
 O sistema não deve permitir em hipótese alguma o registro de contas com senhas inferiores a 6 caracteres, devolvendo o erro adequado no binding.
 
 
+## Documentação do Endpoint – Validação de Senha (Arthur Welter de Souza Moraes)
+
+### Descrição
+O endpoint `/users/register` possui uma camada de validação estrutural (`binding:"required,min=6"`) na struct de recebimento de dados do Go, responsável por garantir o tamanho mínimo seguro do campo de senha antes de enviar a requisição para a camada de banco de dados.
+
+### Detalhes Técnicos da Requisição
+* **Método HTTP:** `POST`
+* **URL Completa:** `http://localhost:8080/api/v1/users/register`
+* **Headers Obrigatórios:** `Content-Type: application/json`
+
+### Respostas Estruturadas de Validação de Borda
+
+#### 201 Created (Caso Limite Válido — 6 caracteres)
+Retornado quando o payload atinge o limite inferior exato de caracteres exigido para a senha.
+```json
+{
+  "message": "Usuário criado com sucesso",
+  "user": {
+    "id": 2,
+    "name": "Arthur Moraes",
+    "email": "arthur.borda@conectamed.com"
+  }
+}
+```
+
+### 400 Bad Request (Caso Limite Inválido — 5 caracteres)
+Retornado quando a validação do tamanho mínimo da senha falha na struct do Go/Gin.
+```json
+{
+  "error": "Dados inválidos",
+  "details": "Key: 'CreateUserRequest.Password' Error:Field validation for 'Password' failed on the 'min' tag"
+}
+```
+
+
