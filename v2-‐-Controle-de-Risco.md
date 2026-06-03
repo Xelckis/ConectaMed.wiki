@@ -82,3 +82,45 @@ Criar agendamento com permissões específicas de edição/exclusão e verificar
 Modo de falha: F10
 
 Cadastrar múltiplos agendamentos futuros em datas diferentes e validar se o sistema exibe os eventos em ordem cronológica correta.
+
+---
+
+**Controle de Risco (João Aparecido Ferreira neto)**
+
+## TF1 — Teste de validação de e-mail duplicado
+
+**Modo de falha:** F1
+
+Realizar o cadastro de um usuário utilizando um endereço de e-mail já existente no sistema. O sistema deve impedir a criação da conta e informar que o e-mail já está em uso.
+
+---
+
+## TF2 — Teste de exibição da agenda
+
+**Modo de falha:** F2
+
+Cadastrar diversas consultas futuras e verificar se todas são apresentadas corretamente na agenda do usuário após o carregamento da página.
+
+---
+
+## TF3 — Teste de gravação de alterações
+
+**Modo de falha:** F3
+
+Modificar a data, horário ou descrição de uma consulta existente e confirmar que as alterações permanecem salvas após atualizar a aplicação.
+
+---
+
+## TF4 — Teste de direcionamento de convites
+
+**Modo de falha:** F4
+
+Enviar convites para membros específicos da rede de apoio e validar que apenas os usuários selecionados recebam o compartilhamento.
+
+---
+
+## TF5 — Teste de integridade do histórico
+
+**Modo de falha:** F5
+
+Executar operações de cadastro, edição e exclusão de consultas e verificar se o histórico permanece sem registros repetidos ou inconsistentes.
