@@ -33,3 +33,34 @@ Sistema deve permitir edição
 
 ## Resultado obtido
 [ ] Aprovado [ ] Reprovado [ ] Pendente
+
+---
+
+# CT-TD-01 — Atualização simultânea de consulta com locks concorrentes (Arthur Welter de Souza Moraes)
+
+## Técnica
+TD
+
+## Referência
+Requisito: R13  
+Falha: F13
+
+## Objetivo
+Mapear e testar o controle transacional e isolamento de concorrência do backend quando duas edições síncronas batem na mesma consulta médica no mesmo instante.
+
+## Pré-condições
+- Registro de consulta de ID 99 previamente existente no banco de dados
+
+## Dados de entrada
+- Regra Lógica 1: Requisição A chega primeiro com a versão de registro idêntica à do banco -> Ação: HTTP 200 OK
+- Regra Lógica 2: Requisição B chega com milissegundos de atraso e versão já desatualizada -> Ação: HTTP 409 Conflict
+
+## Passos
+1. Configurar uma ferramenta de testes de carga para enviar duas requisições PUT idênticas direcionadas ao endpoint `/api/v1/appointments/99`
+2. Disparar ambas as requisições simultaneamente no mesmo milissegundo
+
+## Resultado esperado
+A transação correspondente à Regra 1 deve ser efetuada no banco de dados com sucesso (HTTP 200). A requisição concorrente atrasada (Regra 2) deve falhar de forma limpa retornando HTTP 409 indicando conflito de concorrência.
+
+## Resultado obtido
+[ ] Aprovado [ ] Reprovado [X] Pendente
