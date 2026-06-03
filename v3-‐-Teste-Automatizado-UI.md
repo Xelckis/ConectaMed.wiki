@@ -28,3 +28,32 @@ Validar as regras de negócio para o cadastro de usuários no sistema, cobrindo 
 O sistema deve validar todas as regras de negócio (R1 a R4) na submissão do formulário, exibindo a mensagem de erro correspondente ao campo violado.
 
 
+## Relatório de Execução — Teste Automatizado UI (Arthur Welter de Souza Moraes)
+
+### Parâmetros de Execução
+* **Ferramenta:** Robot Framework
+* **Biblioteca:** SeleniumLibrary
+* **Navegador:** Chrome (Headless/GUI)
+* **Ambiente:** Localhost (URL: `http://localhost:3000/cadastro`)
+* **Data:** 03/06/2026
+
+### Quadro de Resultados (Cobertura)
+| Caso de Teste | Descrição da Regra | Resultado | Status |
+| :--- | :--- | :--- | :--- |
+| **CT01** | Cadastro com dados válidos | Cadastro realizado | **PASS** |
+| **CT02** | Validação Nome obrigatório | Nome obrigatório | **PASS** |
+| **CT03** | Validação Email inválido | Email inválido | **PASS** |
+| **CT04** | Validação Senha curta | Senha inválida | **PASS** |
+| **CT05** | Validação Senhas divergentes | Senhas diferentes | **PASS** |
+
+### Evidências de Execução
+Abaixo, seguem os artefatos gerados pelo Robot Framework após a execução da suíte `cadastro.robot`:
+
+* [Relatório Executivo (report.html)](https://github.com/Xelckis/ConectaMed/blob/main/testes_ui/report.html)
+* [Log Detalhado (log.html)](https://github.com/Xelckis/ConectaMed/blob/main/testes_ui/log.html)
+* [Output XML (output.xml)](https://github.com/Xelckis/ConectaMed/blob/main/testes_ui/output.xml)
+
+*Nota: Os arquivos acima devem estar presentes na pasta `testes_ui` do repositório para consulta detalhada.*
+
+### Conclusão
+Os testes automatizados confirmaram a conformidade do fluxo de cadastro com as regras de negócio definidas. Não foram encontradas divergências entre o comportamento esperado e o observado na interface.
