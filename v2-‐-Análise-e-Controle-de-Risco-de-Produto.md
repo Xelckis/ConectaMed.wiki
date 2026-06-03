@@ -104,8 +104,6 @@ F13 > F14 = F15 > F11 > F12 (ordenado por RPN)
 
 ---
 
----
-
 ## 📚 Referências Metodológicas
 * CARPINETTI, Luiz Cesar Ribeiro. **Gestão da qualidade**. São Paulo: Atlas, 2016.
 * LOZADA, Gisele; AFFONSO, Ligia M. F; PEZZATTO, Alan T. **Sistema de controle da qualidade**. Porto Alegre: SAGAH, 2018.
