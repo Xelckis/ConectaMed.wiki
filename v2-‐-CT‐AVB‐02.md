@@ -61,3 +61,37 @@ A requisição de 1.99 MB deve ser processada normalmente. A requisição de 2.0
 
 ## Resultado obtido
 [ ] Aprovado [ ] Reprovado [X] Pendente
+
+---
+
+# CT-AVB-02 — Cadastro com e-mail duplicado (João Aparecido Ferreira Neto)
+
+Técnica
+AVB
+
+Referência
+Requisito: R1
+Falha: F1
+
+Objetivo
+Validar o comportamento do sistema ao tentar cadastrar um usuário utilizando um endereço de e-mail já existente.
+
+Pré-condições
+Existe um usuário previamente cadastrado no sistema.
+
+Dados de entrada
+E-mail válido já cadastrado: [[usuario@email.com](mailto:usuario@email.com)](mailto:usuario@email.com)
+
+Passos
+
+1. Acessar a tela de cadastro.
+2. Preencher os campos obrigatórios.
+3. Informar um e-mail já registrado no sistema.
+4. Tentar concluir o cadastro.
+
+Resultado
+O sistema deve impedir a criação da conta e exibir uma mensagem informando que o e-mail já está em uso.
+
+Resultado ·
+
+[ ] Aprovado  [ ] Reprovado  [X] Pendente
