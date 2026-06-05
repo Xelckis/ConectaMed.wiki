@@ -77,3 +77,38 @@ O backend em Go deve sanitizar a string e persistir o dado estritamente como tex
 
 ## Resultado obtido
 [ ] Aprovado [ ] Reprovado [X] Pendente
+
+---
+CT-PE-02 — Cadastro de consulta com data passada (joão Aparecido Ferreira Neto)
+
+Técnica
+PE
+
+Referência
+Requisito: R1
+Falha: F7
+
+Objetivo
+Validar o comportamento do sistema ao tentar cadastrar uma consulta com data anterior à data atual.
+
+Pré-condições
+Usuário autenticado
+Paciente existente
+
+Dados de entrada
+Data: 01/01/2025 (data passada)
+Horário: 14:00
+Especialidade: Cardiologia
+Local: Hospital X
+
+Passos
+Acessar a tela de novo agendamento
+Preencher o formulário com os dados informados
+Informar uma data anterior à data atual
+Confirmar o cadastro
+
+Resultado esperado
+O sistema deve impedir o cadastro da consulta e exibir uma mensagem informando que a data deve ser futura.
+
+Resultado obtido
+[X] Aprovado [ ] Reprovado [ ] Pendente
