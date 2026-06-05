@@ -65,3 +65,38 @@ A aplicação não deve travar nem exibir uma tela branca. O componente React de
 
 ## Resultado obtido
 [ ] Aprovado [ ] Reprovado [X] Pendente
+
+---
+
+# CT-TD-02 — Convite aceito por usuário autorizado (João Aparecido Ferreira Neto)
+
+Técnica
+TD
+
+Referência
+Requisito: R4
+Falha: F10
+
+Objetivo
+Validar que um usuário autorizado consegue aceitar um convite e acessar a consulta compartilhada.
+
+Pré-condições
+Usuário autenticado
+Convite válido enviado ao usuário
+Consulta existente
+
+Dados de entrada
+Usuário: Autorizado
+Convite: Válido
+Ação: Aceitar convite
+
+Passos
+Acessar o convite recebido
+Aceitar o convite
+Tentar acessar a consulta compartilhada
+
+Resultado
+O sistema deve permitir o acesso à consulta após a aceitação do convite.
+
+Resultado ·
+[X] Aprovado [ ] Reprovado [ ] Pendente
