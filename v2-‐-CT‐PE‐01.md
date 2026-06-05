@@ -79,7 +79,7 @@ O backend em Go deve sanitizar a string e persistir o dado estritamente como tex
 [ ] Aprovado [ ] Reprovado [X] Pendente
 
 ---
-CT-PE-02 — Cadastro de consulta com data passada (joão Aparecido Ferreira Neto)
+# CT-PE-02 — Cadastro de consulta com data passada (joão Aparecido Ferreira Neto)
 
 Técnica
 PE
