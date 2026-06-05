@@ -67,3 +67,36 @@ O middleware de validação deve interceptar a requisição na porta de entrada 
 
 ## Resultado obtido
 [ ] Aprovado [ ] Reprovado [X] Pendente
+
+---
+# CT-PE-02 — Cadastro de consulta com campos obrigatórios vazios (João Aparecido Ferreira Neto)
+
+Técnica
+PE
+
+Referência
+Requisito: R1
+Falha: F8
+
+Objetivo
+Validar o bloqueio do cadastro de consulta quando campos obrigatórios não forem preenchidos.
+
+Pré-condições
+Usuário autenticado
+
+Dados de entrada
+Data: vazio
+Horário: vazio
+Especialidade: vazio
+Local: Hospital X
+
+Passos
+Acessar a tela de novo agendamento
+Deixar os campos obrigatórios em branco
+Tentar confirmar o cadastro
+
+Resultado
+O sistema deve impedir o cadastro da consulta e exibir mensagem informando que os campos obrigatórios devem ser preenchidos.
+
+Resultado ·
+[X] Aprovado [ ] Reprovado [ ] Pendente
