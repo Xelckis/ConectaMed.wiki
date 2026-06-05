@@ -124,3 +124,32 @@ Enviar convites para membros específicos da rede de apoio e validar que apenas 
 **Modo de falha:** F5
 
 Executar operações de cadastro, edição e exclusão de consultas e verificar se o histórico permanece sem registros repetidos ou inconsistentes.
+
+---
+
+#  Controle de Risco (João Aparecido Ferreira Neto)
+
+TF1 — Teste de limite de participantes
+Modo de falha: F1
+
+Cadastrar uma consulta e adicionar participantes até o limite permitido pelo sistema. Em seguida, tentar adicionar um participante adicional. O sistema deve bloquear a inclusão e exibir mensagem informando que o limite foi atingido.
+
+TF2 — Teste de cancelamento de consulta
+Modo de falha: F2
+
+Cancelar uma consulta já cadastrada e verificar se ela deixa de ser exibida na agenda de todos os participantes vinculados ao evento.
+
+TF3 — Teste de atualização simultânea de dados
+Modo de falha: F3
+
+Realizar alterações na mesma consulta em dois dispositivos diferentes e verificar se o sistema trata corretamente os conflitos de atualização sem perda de informações.
+
+TF4 — Teste de remoção de participante
+Modo de falha: F4
+
+Remover um participante de uma consulta compartilhada e validar que ele perde imediatamente o acesso às informações e atualizações do evento.
+
+TF5 — Teste de recuperação após falha de conexão
+Modo de falha: F5
+
+Simular a perda de conexão com a internet durante o cadastro de uma consulta e verificar se o sistema informa o erro adequadamente e permite que o usuário tente novamente sem gerar registros duplicados.
