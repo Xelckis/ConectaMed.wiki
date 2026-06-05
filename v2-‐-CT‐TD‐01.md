@@ -64,3 +64,34 @@ A transação correspondente à Regra 1 deve ser efetuada no banco de dados com 
 
 ## Resultado obtido
 [ ] Aprovado [ ] Reprovado [X] Pendente
+---
+# CT-TD-01 — Permissão de edição para usuário comum (João Aparecido Ferreira Neto)
+
+Técnica
+TD
+
+Referência
+Requisito: R4
+Falha: F9
+
+Objetivo
+Validar que usuários comuns não podem editar consultas de outros usuários.
+
+Pré-condições
+Usuário autenticado com perfil COMUM
+Consulta cadastrada por outro usuário
+
+Dados de entrada
+Usuário: COMUM
+Ação: editar consulta de terceiro
+
+Passos
+Acessar uma consulta cadastrada por outro usuário
+Tentar alterar os dados da consulta
+Salvar alterações
+
+Resultado
+O sistema deve bloquear a edição e exibir mensagem de acesso negado.
+
+Resultado ·
+[X] Aprovado [ ] Reprovado [ ] Pendente
