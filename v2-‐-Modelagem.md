@@ -148,15 +148,6 @@ Esta seção centraliza os links para os casos de teste individuais que modelei 
 
 ---
 
-
-## 📄 Template padrão
-
-Antes de criar novos casos de teste, utilize o modelo padrão:
-
-- [[v2 ‐ Modelo de Caso de Teste]]
-
----
-
 ## 🔗 Navegação rápida
 
 - [[v2 ‐ Análise e Controle de Risco de Produto]]
@@ -164,9 +155,3 @@ Antes de criar novos casos de teste, utilize o modelo padrão:
 - [[v2 ‐ Monitoramento: Rastreabilidade]]  
 
 ---
-
-## ⚠️ Observações
-
-- Cada caso de teste possui uma página própria  
-- Todos os casos devem estar vinculados a pelo menos um requisito (R#) e/ou modo de falha (F#)  
-- Sempre atualizar a matriz de rastreabilidade após criar ou alterar um teste 
