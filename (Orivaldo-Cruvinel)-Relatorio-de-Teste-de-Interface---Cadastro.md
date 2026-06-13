@@ -30,9 +30,9 @@ robot -d evidencias/cadastro TestesOrivaldo/robot/orivaldo_cadastro.robot
 
 | Arquivo | Descricao | Link |
 |---|---|---|
-| `report.html` | Resumo da execucao | [Abrir report.html](https://github.com/Xelckis/ConectaMed/blob/main/TestesOrivaldo/evidencias/cadastro/report.html) |
-| `log.html` | Log detalhado | [Abrir log.html](https://github.com/Xelckis/ConectaMed/blob/main/TestesOrivaldo/evidencias/cadastro/log.html) |
-| `output.xml` | Resultado bruto | [Abrir output.xml](https://github.com/Xelckis/ConectaMed/blob/main/TestesOrivaldo/evidencias/cadastro/output.xml) |
+| `report.html` | Resumo da execucao | [Abrir report.html](https://github.com/Xelckis/ConectaMed/blob/codex/orivaldo-testes/TestesOrivaldo/evidencias/cadastro/report.html) |
+| `log.html` | Log detalhado | [Abrir log.html](https://github.com/Xelckis/ConectaMed/blob/codex/orivaldo-testes/TestesOrivaldo/evidencias/cadastro/log.html) |
+| `output.xml` | Resultado bruto | [Abrir output.xml](https://github.com/Xelckis/ConectaMed/blob/codex/orivaldo-testes/TestesOrivaldo/evidencias/cadastro/output.xml) |
 
 ## Resumo
 
