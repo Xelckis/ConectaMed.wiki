@@ -48,3 +48,4 @@ Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a ex
 
 ```bash
 robot login.robot
+robot dashboard.robot
